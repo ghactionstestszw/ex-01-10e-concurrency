@@ -1,0 +1,22 @@
+name: concurrency
+run-name: concurrency ${{ inputs.label }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        type: string
+        required: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "Run $LABEL started"
+          sleep 60
+        env:
+          LABEL: ${{ inputs.label }}
