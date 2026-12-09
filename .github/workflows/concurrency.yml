@@ -8,17 +8,13 @@ on:
         type: string
         required: true
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-  queue: max
-
 jobs:
   slow:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        leg: [a, b, c]
+    concurrency:
+      group: slow-shared
     steps:
-      - run: |
-          echo "Run $LABEL started"
-          sleep 60
-        env:
-          LABEL: ${{ inputs.label }}
+      - run: sleep 30
