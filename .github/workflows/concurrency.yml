@@ -15,6 +15,6 @@ jobs:
       matrix:
         leg: [a, b, c]
     concurrency:
-      group: slow-shared
+      group: slow-${{ matrix.leg }}
     steps:
       - run: sleep 30
